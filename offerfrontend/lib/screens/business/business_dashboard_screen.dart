@@ -28,6 +28,7 @@ class _BusinessDashboardScreenState extends State<BusinessDashboardScreen>
   List<dynamic> _offers = [];
   bool _isLoading = true;
   String _mobile = '';
+  String _businessType = '';
   String _currentPlan = 'BASIC';
   bool _isLoadingPlan = false;
 
@@ -51,8 +52,8 @@ class _BusinessDashboardScreenState extends State<BusinessDashboardScreen>
       final statusRes = await BusinessService.getStatus(_mobile);
       if (statusRes['success']) {
         setState(() {
-          _currentPlan =
-              statusRes['data']['subscriptionPlan'] ?? 'BASIC';
+          _currentPlan = statusRes['data']['subscriptionPlan'] ?? 'BASIC';
+          _businessType = statusRes['data']['businessType'] ?? '';
         });
       }
       await _fetchOffers();
@@ -188,7 +189,9 @@ class _BusinessDashboardScreenState extends State<BusinessDashboardScreen>
                 final result = await Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (_) => const AddEditOfferScreen()),
+                      builder: (_) => AddEditOfferScreen(
+                            businessType: _businessType,
+                          )),
                 );
                 if (result == true) _fetchOffers();
               },
@@ -406,8 +409,10 @@ class _BusinessDashboardScreenState extends State<BusinessDashboardScreen>
                           final result = await Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (_) =>
-                                    AddEditOfferScreen(offer: offer)),
+                                builder: (_) => AddEditOfferScreen(
+                                      offer: offer,
+                                      businessType: _businessType,
+                                    )),
                           );
                           if (result == true) _fetchOffers();
                         } else if (val == 'view') {

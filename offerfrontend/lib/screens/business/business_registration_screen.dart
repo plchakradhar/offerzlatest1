@@ -40,7 +40,7 @@ class _BusinessRegistrationScreenState extends State<BusinessRegistrationScreen>
   final _pincodeCtrl = TextEditingController();
 
   String _mobile = '';
-  String _businessType = 'Retail';
+  String _businessType = 'Restaurants';
   String _documentType = 'AADHAAR';
 
   // ── Use Uint8List bytes instead of File (cross-platform: works on Web too) ──
@@ -48,9 +48,13 @@ class _BusinessRegistrationScreenState extends State<BusinessRegistrationScreen>
   List<Uint8List> _shopPhotoBytes = [];
 
   static const List<String> _businessTypes = [
-    'Retail', 'Food & Beverage', 'Service', 'Healthcare',
-    'Electronics', 'Fashion & Apparel', 'Salon & Beauty',
-    'Education', 'Real Estate', 'Other',
+    'Restaurants',
+    'Mobiles',
+    'Clothes',
+    'Grocery',
+    'Electronics',
+    'Fashion',
+    'Education',
   ];
 
   @override

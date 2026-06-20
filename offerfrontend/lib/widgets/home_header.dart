@@ -41,14 +41,14 @@ class _HomeHeaderState extends State<HomeHeader>
   static const _amberDark = Color(0xFFFF8F00);
 
   static const List<Map<String, dynamic>> _categories = [
-    {"label": "All",         "icon": Icons.apps_rounded},
-    {"label": "Restaurant",  "icon": Icons.restaurant_rounded},
-    {"label": "Grocery",     "icon": Icons.local_grocery_store_rounded},
-    {"label": "Electronics", "icon": Icons.electrical_services_rounded},
-    {"label": "Clothes",     "icon": Icons.checkroom_rounded},
-    {"label": "Mobiles",     "icon": Icons.smartphone_rounded},
-    {"label": "Wellness",    "icon": Icons.spa_rounded},
-    {"label": "Offers",      "icon": Icons.local_offer_rounded},
+    {"label": "All",          "icon": Icons.apps_rounded},
+    {"label": "Restaurants",  "icon": Icons.restaurant_rounded},
+    {"label": "Mobiles",      "icon": Icons.smartphone_rounded},
+    {"label": "Clothes",      "icon": Icons.checkroom_rounded},
+    {"label": "Grocery",      "icon": Icons.local_grocery_store_rounded},
+    {"label": "Electronics",  "icon": Icons.electrical_services_rounded},
+    {"label": "Fashion",      "icon": Icons.diamond_rounded},
+    {"label": "Education",    "icon": Icons.school_rounded},
   ];
 
   @override

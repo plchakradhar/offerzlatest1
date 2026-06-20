@@ -8,7 +8,8 @@ import '../../services/auth_service.dart';
 
 class AddEditOfferScreen extends StatefulWidget {
   final Map<String, dynamic>? offer;
-  const AddEditOfferScreen({super.key, this.offer});
+  final String businessType;
+  const AddEditOfferScreen({super.key, this.offer, this.businessType = ''});
 
   @override
   State<AddEditOfferScreen> createState() => _AddEditOfferScreenState();
@@ -37,11 +38,7 @@ class _AddEditOfferScreenState extends State<AddEditOfferScreen> {
   late TextEditingController _openTimeCtrl;
   late TextEditingController _closeTimeCtrl;
 
-  String _selectedCategory = 'Restaurant';
-  final List<String> _categories = [
-    'Restaurant', 'Electronics', 'Phones', 'Fashion',
-    'Health', 'Services', 'Other'
-  ];
+  String _selectedCategory = 'Restaurants';
 
   // Photo handling
   final List<XFile> _newPhotos = [];
@@ -67,9 +64,10 @@ class _AddEditOfferScreenState extends State<AddEditOfferScreen> {
     _closeTimeCtrl =
         TextEditingController(text: widget.offer?['closingTime'] ?? '');
 
-    if (widget.offer?['category'] != null &&
-        _categories.contains(widget.offer?['category'])) {
+    if (widget.offer?['category'] != null) {
       _selectedCategory = widget.offer!['category'];
+    } else if (widget.businessType.isNotEmpty) {
+      _selectedCategory = widget.businessType;
     }
 
     // Parse existing photos
@@ -339,39 +337,82 @@ class _AddEditOfferScreenState extends State<AddEditOfferScreen> {
                     ]),
                     const SizedBox(height: 20),
 
-                    // ── Category ──────────────────────────────────────────
+                    // ── Category (auto-assigned, read-only) ───────────────
                     _buildSectionTitle('Category', null),
                     const SizedBox(height: 10),
-                    _buildCard([
-                      Container(
-                        decoration: BoxDecoration(
-                          color: _white,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: DropdownButtonFormField<String>(
-                          value: _selectedCategory,
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            prefixIcon: const Icon(Icons.category_outlined,
-                                color: _mediumGrey, size: 20),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: BorderSide.none,
-                            ),
-                            filled: true,
-                            fillColor: _white,
-                          ),
-                          items: _categories
-                              .map((c) => DropdownMenuItem(
-                                    value: c,
-                                    child: Text(c),
-                                  ))
-                              .toList(),
-                          onChanged: (val) =>
-                              setState(() => _selectedCategory = val!),
-                        ),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: _white,
+                        borderRadius: BorderRadius.circular(18),
+                        boxShadow: [
+                          BoxShadow(
+                            color: _black.withValues(alpha: 0.06),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          )
+                        ],
                       ),
-                    ]),
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: _black,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(Icons.category_rounded,
+                                color: _white, size: 22),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Business Category',
+                                  style: TextStyle(
+                                      fontSize: 11,
+                                      color: _mediumGrey,
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: 0.3),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  _selectedCategory,
+                                  style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      color: _black),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: _softGrey,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.lock_outline,
+                                    size: 13, color: _mediumGrey),
+                                const SizedBox(width: 4),
+                                Text('Auto-set',
+                                    style: TextStyle(
+                                        fontSize: 11,
+                                        color: _mediumGrey,
+                                        fontWeight: FontWeight.w600)),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                     const SizedBox(height: 32),
 
                     // ── Submit Button ────────────────────────────────────
